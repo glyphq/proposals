@@ -42,15 +42,14 @@ Both the connect SDK and the wallet compile and build cleanly. The relay is depl
 
 ## What the funding covers
 
-Four months of one full-time developer. The goal is to move Glyph from its current prerelease state to a stable, signed, publicly available product with a documented dApp integration path.
+Four months of one full-time developer. The goal: ship a signed, stable 1.0.0 release with a documented dApp integration path.
 
-Month 1 focuses on the wallet itself. The main work is getting transaction signing to handle the cases it does not cover yet (contract calls with complex procedure arguments, multi-output transactions, edge cases around tick expiration). I will also add Ledger hardware wallet support by bridging through the connect SDK to the existing Qubic Ledger app. Auto-lock and session management need a pass for robustness: the seed should not stay in memory longer than necessary, and the lock timer should survive system sleep/wake cycles. Windows and macOS code signing certificates need to be purchased and set up so the operating system does not warn users when they install. At the end of month 1, I plan to publish a signed 1.0.0 release on GitHub Releases with auto-update manifests.
-
-Month 2 focuses on the dApp side. The relay needs rate limiting (currently there is none) and request logging for debugging. The connect SDK needs a stable 2.x release with a typed API reference, a migration guide from the old BroadcastChannel flow, and at least one published integration guide on the docs site. The starter dApp needs to be deployed as a live reference, not just a repository. I also want to add support for contract call requests and multi-send requests through the connect SDK, since right now it only handles simple transfers.
-
-Month 3 adds features that users expect from a desktop wallet. Scheduled and recurring transfers (set a transfer to execute at a future tick or on a repeating interval). Batch send, which the wallet already has a screen for but needs polish and testing. Token and asset management: tracking issued assets, displaying them with correct decimal places, and allowing transfers. Staking improvements (the staking screen exists but the UX around epoch selection and reward claiming is rough). Address book import/export so users can move contacts between devices.
-
-Month 4 is cleanup and launch. I will hire an external reviewer to look at the seed handling and transaction signing code, specifically around key material exposure in memory and the signing flow between Tauri and the frontend. An accessibility pass for keyboard navigation and screen reader support. Internationalization groundwork: extracting user-facing strings into language files so the community can translate. A documentation site for the ecosystem (wallet setup, connect SDK integration guide, relay architecture). Some community outreach to get the first external dApp integrations started.
+| Month | Focus | Deliverables |
+|-------|-------|-------------|
+| 1 | Wallet core | Transaction signing improvements. Auto-lock hardening. Seed memory cleanup. Code signing certificates. 1.0.0 release with auto-update. |
+| 2 | dApp ecosystem | Relay rate limiting and logging. Connect SDK 2.x with typed API docs. Starter dApp deployed as live reference. |
+| 3 | Features | Scheduled and recurring transfers. Batch send. Token/asset management. Staking UX improvements. Address book import/export. |
+| 4 | Launch prep | External security review of seed handling and signing. Accessibility pass. i18n groundwork. Documentation site. First external dApp integrations. |
 
 
 ## What comes after (if scope finishes early)
