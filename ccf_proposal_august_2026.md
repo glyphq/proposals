@@ -165,7 +165,6 @@ The USD value is a reference, not a promise of a USD-denominated grant. Before t
 
 ```mermaid
 pie showData
-    title Planned use of the approximately $9,500 request
     "Wallet engineering, releases, and testing" : 5300
     "Connect, Relay, and Starter" : 2000
     "Docs and Explorer" : 1200
