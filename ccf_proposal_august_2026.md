@@ -34,7 +34,7 @@ A healthy ecosystem benefits from more than one maintained path for Wallet acces
 
 | Product | Purpose | Public link |
 | --- | --- | --- |
-| **Glyph Wallet** | Self-custodial desktop Wallet for Windows, macOS, and Linux. Current public release: **0.16.11**, including queued dApp request handling while another approval is active. | [Release](https://github.com/glyphq/wallet/releases/tag/v0.16.11) · [Source](https://github.com/glyphq/wallet) |
+| **Glyph Wallet** | Self-custodial desktop Wallet for Windows, macOS, and Linux. | [Releases](https://github.com/glyphq/wallet/releases) · [Source](https://github.com/glyphq/wallet) |
 | **Glyph Connect** | `@glyph-oss/connect` **4.1.0**, a TypeScript SDK for typed Wallet requests and verified Relay v2 results. | [Release](https://github.com/glyphq/connect/releases/tag/v4.1.0) · [npm](https://www.npmjs.com/package/@glyph-oss/connect) |
 | **Glyph Relay and Starter** | Relay-backed result delivery and a live reference Qubic application. | [Relay](https://github.com/glyphq/relay) · [Starter](https://starter.glyphq.org) |
 | **Glyph Docs** | Developer documentation for Wallet and dApp integration. | [docs.glyphq.org](https://docs.glyphq.org) |
