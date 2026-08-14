@@ -1,7 +1,5 @@
 # Glyph: Qubic desktop wallet and application stack
 
-![Glyph Wallet](./media/ccf-proposal-august-2026/glyph-wallet-banner.png)
-
 ## Funding request
 
 Send **21,440,000,000 QUBIC** to **`PJWENKHXJMPMPFNHFVJADDUWJHTADMHKMVKCIRHJXEBARJOFZXUHATGELXDJ`** for Glyph Wallet, its dApp integration stack, Docs, and Explorer from **1 September through 31 December 2026**.
