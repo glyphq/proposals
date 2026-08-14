@@ -184,48 +184,6 @@ pie showData
 
 The chart mirrors the budget table above. It is included as a quick view of the planned allocation, while the table remains the source for each line item's coverage.
 
-## Demonstration walkthrough
-
-Demos and screenshots will be hosted in [`media/ccf-proposal-august-2026`](./media/ccf-proposal-august-2026/) and presented in the same order as a normal Wallet journey.
-
-### 1. Open and inspect a Wallet
-
-Create or open a local Qubic account, view balance and activity, and receive through an identity or QR code.
-
-[[placeholder-image]]
-
-[[placeholder-video]]
-
-### 2. Review and send QU
-
-Enter a small transfer to a dedicated demo identity, inspect the destination and amount, then approve it locally.
-
-[[placeholder-image]]
-
-[[placeholder-video]]
-
-### 3. Review a dApp request
-
-Open a low-risk request from the live Starter application. The Wallet shows the application and request type before the person approves or rejects it.
-
-[[placeholder-image]]
-
-[[placeholder-video]]
-
-### 4. Manage accounts and history
-
-Switch between demo accounts, inspect transaction history, and select a contact as a send destination.
-
-[[placeholder-video]]
-
-### 5. Handle desktop request links
-
-Show a valid request reaching the structured review screen and a malformed demo request being declined before any approval screen appears.
-
-[[placeholder-video]]
-
-The recordings will use a dedicated demo vault. They will not show seed phrases, passwords, private keys, relay capabilities, callback URLs, or real user data.
-
 ## Questions and answers
 
 ### What would the CCF support?
