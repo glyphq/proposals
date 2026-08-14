@@ -2,13 +2,13 @@
 
 ## Funding request
 
-Send **21,690,000,000 QUBIC** to **`PJWENKHXJMPMPFNHFVJADDUWJHTADMHKMVKCIRHJXEBARJOFZXUHATGELXDJ`** for Glyph Wallet, its dApp integration stack, Docs, and Explorer from **1 September through 31 December 2026**.
+Send **21,440,000,000 QUBIC** to **`PJWENKHXJMPMPFNHFVJADDUWJHTADMHKMVKCIRHJXEBARJOFZXUHATGELXDJ`** for Glyph Wallet, its dApp integration stack, Docs, and Explorer from **1 September through 31 December 2026**.
 
-The request is fixed in QUBIC. Its reference value is **approximately $9,500**, using a seven-day completed-day average of **$438 per billion QUBIC**, captured from [CoinGecko’s Qubic market data](https://www.coingecko.com/en/coins/qubic) on 12 August 2026.
+The request is fixed in QUBIC. Its reference value is **approximately $9,500**, using a seven-day completed-day average of **$443 per billion QUBIC**, captured from [CoinGecko’s Qubic market data](https://www.coingecko.com/en/coins/qubic) on 14 August 2026.
 
 > **Option 0:** No transfer
 >
-> **Option 1:** Yes, transfer 21,690,000,000 QUBIC
+> **Option 1:** Yes, transfer 21,440,000,000 QUBIC
 
 ## Glyph in brief
 
@@ -164,7 +164,7 @@ Glyph will publish a concise monthly update covering:
 | Connect, Relay, and Starter integration | **$2,000** | SDK, Relay, and reference-app maintenance, result delivery and recovery, and integration testing. |
 | Docs and Explorer | **$1,200** | Public availability, maintenance, and improvement of developer documentation and the Qubic network-data explorer. |
 | Hosting, release, and operating infrastructure | **$1,000** | Relay and web hosting, domains, release tooling, platform signing or notarization where applicable, and test infrastructure. |
-| **Total** | **Approximately $9,500** | **21,690,000,000 QUBIC** at the $438 per billion QUBIC reference average. |
+| **Total** | **Approximately $9,500** | **21,440,000,000 QUBIC** at the $443 per billion QUBIC reference average. |
 
 The request is a fixed QUBIC amount. New products would be brought forward in separate community proposals.
 
@@ -258,7 +258,7 @@ A mobile Wallet, app-store distribution, DEX or trading product, CLI, API, and o
 
 ### How was the amount calculated?
 
-The fixed request is **21,690,000,000 QUBIC**. Its reference value is **approximately $9,500**, using a seven-day completed-day average of **$438 per billion QUBIC** captured on 12 August 2026. The requested QUBIC amount does not change with market price after submission.
+The fixed request is **21,440,000,000 QUBIC**. Its reference value is **approximately $9,500**, using a seven-day completed-day average of **$443 per billion QUBIC** captured on 14 August 2026. The requested QUBIC amount does not change with market price after submission.
 
 ### Who maintains Glyph?
 
