@@ -1,50 +1,20 @@
-# Glyph: Qubic wallet, mobile beta, and Teams, December 2026 to March 2027
+# Fund the Glyph ecosystem for four months at a reduced rate
 
 ## Request
 
-Send **22,660,000,000 QUBIC** to **`PJWENKHXJMPMPFNHFVJADDUWJHTADMHKMVKCIRHJXEBARJOFZXUHATGELXDJ`** for four months of Glyph work, from **1 December 2026 through 31 March 2027**.
+Glyph requests **15,378,000,000 QUBIC** for four months, **1 December 2026 through 31 March 2027**, sent to **`PJWENKHXJMPMPFNHFVJADDUWJHTADMHKMVKCIRHJXEBARJOFZXUHATGELXDJ`**.
 
-At the seven-day average of **$319.9223 per billion QUBIC** (CoinGecko daily closes, 20 to 26 November 2026, captured 28 November at 00:50 UTC), the request is worth **$7,249.44**, or about **$7,250**.
+At the seven-day average of **$292.6239 per billion QUBIC** (CoinGecko closes, 28 November to 4 December 2026), that is **$4,499.97**, or about **$4,500**.
 
 > **Option 0:** No transfer
 >
-> **Option 1:** Yes, transfer 22,660,000,000 QUBIC
+> **Option 1:** Yes, transfer 15,378,000,000 QUBIC
 
-December is the unfunded gap. The previous grant was 21,440,000,000 QUBIC. At the August reference of $443 per billion it was $9,500; at the current reference of $319.9223 it is about $6,859. The QUBIC was fully spent by late November. This request is not a second payment for December.
+This request funds four months of work and covers the full scope below. It pays for 80 person-days across the desktop wallet, mobile beta, Teams, docs, maintenance, and security review. The rate is a discounted base rate, below a commercial contract, and none of it pays for work already delivered, including the beyond-scope projects below.
 
-The request pays for 80 person-days across three product tracks and the maintenance behind them. The rate is below a commercial contract. None of it pays for work already delivered. This is not Glyph's first request. The previous window is reported below because the record is public, and it explains why this window can add products instead of rebuilding infrastructure. This request funds the next development window and builds the product base for a business around the stack. The aim is a self-sustaining project. That is not guaranteed in four months, but the products below are the path to it.
+## What Glyph is
 
-## What the last window delivered
-
-From 1 September to 28 November, 597 changes reached the main branches across ten repositories. Another 285 changes were developed on a separate branch and merged as the 1.0 release.
-
-| Area | Delivered | Status |
-| --- | --- | --- |
-| **Wallet** | 1.0.0 and 1.0.1 shipped on 26 November. The overhaul merged as +48,046/-23,952 across 468 files and 285 changes. Five installer formats, published checksums, and automated release checks. The release pages report 891 installer downloads across all releases since May 2026. | Delivered. |
-| **dApp path** | Starter rebuilt around three wallet paths. Connect 4.1.0 is current. Relay is stable and required no changes. Request recovery is scheduled for the next release. | Delivered. |
-| **Explorer** | Explorer v2 built and deployed to explorer.glyphq.org. Glyph API live. | Delivered. |
-| **Operations** | New hosting for the site, API, Explorer, and analytics. Release tooling and automated checks. | Delivered. |
-
-| Item | Value |
-| --- | --- |
-| Previous request | 1 September to 31 December 2026 |
-| Reported delivery | 1 September to 28 November 2026 |
-| Allocation | 21,440,000,000 QUBIC, reference $9,500 at $443 per billion |
-| Value now | About $6,859 at $319.9223 per billion |
-| Spent | Full allocation; closing balance 0 |
-| December | Not funded; the FX shortfall this request covers |
-| Code signing | Desktop code signing was outside the previous scope. The Apple and Google accounts cover mobile beta distribution only. |
-| Records | Available to the CCF on request |
-
-The API, Contracts, and Explorer v2 were built as the data and contract layer for the Wallet and Explorer, not as separately funded products. The website and analytics service support releases and reporting. They are part of the delivery, not a claim on new funds.
-
-The remaining gaps are the Starter deployment and evidence of adoption. This window fixes the first and measures the second.
-
-## What is Glyph today?
-
-Glyph is a Qubic software stack maintained by Alez. It gives people a desktop wallet and gives applications a documented way to request wallet actions. The same stack includes a developer SDK, contract support, a verified data API, an explorer, and documentation.
-
-The desktop wallet, Connect, Relay, API, Explorer, and Docs are live. Contracts is published. The window adds Mobile and Teams on the same layer.
+Glyph is a live Qubic software stack maintained by Alez. It gives people a desktop wallet and applications a documented way to request wallet actions. The wallet, Connect, Relay, API, Explorer, and Docs are live; Contracts is published. This window adds Mobile and Teams.
 
 ```mermaid
 flowchart LR
@@ -75,26 +45,80 @@ flowchart LR
     K --- S
 ```
 
-Desktop and mobile wallets hold the keys and approve every action. Applications send typed requests through Connect. The API serves verified network data. Contracts describe the calls. Relay carries the results.
+Applications send typed requests through Connect. The wallet approves them, Relay returns the result, and the API serves verified network data. Contracts describe the calls.
 
-### What the API, Explorer, and Wallet already do
+### The stack in production
 
-The API is not a proxy. It connects to Qubic peers over TCP, verifies quorum votes before writing a tick, and stores normalized history. It serves REST resources for ticks, transactions, events, identities, wallets, assets, epochs, prices, analytics, and search. It also publishes server-sent events and WebSocket streams for live ticks, transactions, identity activity, and asset transfers. Reads use cursor pagination, immutable point reads, typed errors, and an OpenAPI description. A status dashboard shows ingest lag, epoch coverage, and data freshness.
+The Explorer is the public view of the API. It shows ticks, transactions, identities, assets, and contracts, decodes contract inputs, shows transaction effects and counterparties, and follows live updates. It separates QU flow from balance.
 
-The Explorer is built on that API. It shows ticks, transactions, identities, assets, and contracts. It decodes contract inputs, shows transaction effects and counterparties, separates QU flow from balance, and follows live updates.
+The Wallet follows the full lifecycle: broadcast, pending, confirmed, failed, or expired. The notification window reports each state. Multisig requests show owners, approvals, and release state before signing.
 
-The Wallet follows the same lifecycle: broadcast, pending, confirmed, failed, or expired. The notification window reports each state as it changes. Multisig requests show owners, approvals, and release state before signing.
-
-Cloudflare measured the last 30 days, 29 October to 28 November 2026:
+Cloudflare measured 5 November to 4 December 2026, with Googlebot and GoogleOther excluded:
 
 | Service | Requests | Data served |
 | --- | ---: | ---: |
-| API | 98,480 | 9.6 GB |
-| Explorer | 109,390 | 1.0 GB |
+| API | 1,194,706 | 13.1 GB |
+| Explorer | 122,172 | 1.1 GB |
+| **Total** | **1,316,878** | **14.2 GB** |
 
-Googlebot and GoogleOther requests are excluded. The API and Explorer serve about 208,000 requests a month. Two integrations are live today: [useqpay.com](https://useqpay.com) and [qubicswap.com](https://qubicswap.com). The baseline is 891 installer downloads from GitHub release assets, 2 live integrations, and about 208,000 requests a month from Cloudflare zone analytics. The integration targets below are growth and retention on that base.
+Two integrations are live: [useqpay.com](https://useqpay.com) and [qubicswap.com](https://qubicswap.com). The targets below use that traffic and integration base, with installer downloads tracked separately.
 
-## Products and gates
+The index behind both services, as of 5 December 2026:
+
+| Indexed data | Count |
+| --- | ---: |
+| Transactions | 25,725,588 |
+| Ticks | 886,403 |
+| Events | 46,119,319 |
+| Event participants | 48,112,584 |
+| Identities | 13,901 |
+| Computors | 2,028 |
+
+The index spans epochs 240 to 242 and ticks 91,910,000 to 92,911,146, with timestamps from April 2022 to 5 December 2026. ClickHouse uses 44.05 GiB and SeaweedFS 22.3 GB. The last indexed tick was at 14:17 UTC.
+
+## What the last window delivered
+
+The previous scope covered the Wallet, Connect, Relay, Docs, Explorer, and Starter. API, Contracts, Explorer v2, analytics, and the developer scaffolding were not in that scope. They were delivered anyway and are not billed in this request.
+
+From 1 September to 5 December, 603 changes reached main across ten repositories. Another 285 landed on a separate branch as the 1.0 release.
+
+| Area | Delivered | Scope |
+| --- | --- | --- |
+| **Wallet** | 1.0.0 and 1.0.1 shipped on 26 November; 1.1.0 through 1.1.2 followed on 28 November with encrypted lifecycle streams, notification polish, and Wayland fixes. The 1.0 overhaul merged +48,046/-23,952 across 468 files. Five installer formats, published checksums, and automated release checks. | In scope. |
+| **dApp path** | Starter rebuilt around three wallet paths. Connect 4.1.0 is current. Relay is stable; no changes were needed. Request recovery ships next. | In scope. |
+| **Docs** | Developer docs live at docs.glyphq.org. | In scope. |
+| **Explorer v2 and API** | Explorer v2 live at explorer.glyphq.org. Glyph API live. | Beyond the previous scope. |
+| **Contracts** | Glyph Contracts published: contract metadata, ABI descriptors, and binary codecs. | Beyond the previous scope. |
+| **Operations** | Hosting for the site, API, Explorer, and analytics; release tooling; create-glyph-app, landing, and service. | Beyond the previous scope. |
+
+The last window produced more than its scope. This request funds the next four months with the same delivery standard: ship the committed mobile and Teams work, and add what makes the stack more useful.
+
+## The API
+
+The API is an indexed read layer over verified Qubic history. A node RPC is the direct interface to a node. It typically answers point queries against current state. The API keeps normalized history, so applications can ask for ticks, transactions, events, identities, assets, and contracts without building their own indexer. It does not replace RPC; it is the shared read layer beside it.
+
+The API verifies quorum evidence before it writes a tick. `/v1/ticks/{tick}/votes` and `/v1/ticks/{tick}/evidence` expose that evidence. `POST /v1/transactions` submits signed bytes and tracks the transaction; signed webhooks report terminal state, because a broadcast is not confirmation.
+
+| Resource | Endpoints | What it answers |
+| --- | --- | --- |
+| Ticks | `/v1/ticks`, `/v1/ticks/{tick}`, `/v1/ticks/{tick}/transactions`, `/v1/ticks/{tick}/events`, `/v1/ticks/{tick}/votes`, `/v1/ticks/{tick}/evidence` | Tick history and quorum evidence. |
+| Transactions | `/v1/transactions`, `/v1/events` | Transfers, contract calls, and events. |
+| Identities | `/v1/identities/{identity}/overview`, `/activity`, `/flow`, `/counterparties`, `/balance-history`, `/graph` | Balance, flow, counterparties, and relationships. |
+| Assets | `/v1/assets/{issuer}/{name}/overview`, `/holders`, `/transfers` | Issuance, holders, and transfers. |
+| Contracts | `/v1/contracts`, `/v1/contracts/{contract_index}/events`, `/dividends` | Registry, events, and dividends. |
+| Epochs | `/v1/epochs`, `/v1/epochs/{epoch}/computors` | Epoch history and computor sets. |
+| Analytics | `/v1/analytics/activity`, `/top-identities`, `/whales`, `/active-identities`, `/event-types`, `/network` | Network and entity analytics. |
+| Market | `/v1/prices`, `/v1/prices/history`, `/v1/market` | Prices and market snapshots. |
+| Search | `/v1/search` | One query across resources. |
+| Streams | `/v1/stream/ticks`, `/v1/stream/transactions`, `/v1/stream/events`, `/v1/stream/market`, `/v1/stream/prices`, `/v1/lifecycle/stream` | SSE updates as they happen. |
+| Network | `/v1/network`, `/v1/network/peers`, `/v1/network/system`, `/v1/network/oracles`, `/v1/network/revenue` | Live peer and oracle state. |
+| Submission | `POST /v1/transactions`, signed webhooks | Signed bytes, tracked state, terminal webhooks. |
+| Bulk | `/v1/batch`, `/v1/export/{resource}` | Batched reads and exports. |
+| Status | `/status`, `/v1/status` | Ingest lag, epoch coverage, and data freshness. |
+
+The API is live; the [OpenAPI document](https://api.glyphq.org/openapi.json) is public. JSON responses use `data` and `meta`; errors use RFC 9457 problem documents. Reads use cursor pagination and typed errors. The [status dashboard](https://api.glyphq.org/status) shows ingest lag, epoch coverage, and data freshness.
+
+## What this window funds
 
 | Product | What ships by 31 March 2027 | Gate |
 | --- | --- | --- |
@@ -102,13 +126,13 @@ Googlebot and GoogleOther requests are excluded. The API and Explorer serve abou
 | **Mobile wallet** | Published beta: setup, balances, send, receive, history. | Apple and Google accounts; secure storage on both platforms; device testing. |
 | **Teams** | Published beta: a public HTTPS URL with create, deposit, release, and two-owner approval working end to end, plus an owner list and activity log. | Multisig vault support in Glyph Contracts; API reads for vault activity. |
 
-Connect, Contracts, Relay, API, Explorer, Starter, and create-glyph-app maintenance is included in the budget but is not a product gate.
+Connect, Contracts, Relay, API, Explorer, Starter, Docs, and create-glyph-app maintenance is in the budget, outside the product gates.
 
-Out of scope: app store production releases and mobile dApp request approval. Also out of scope: a general Qubic CLI beyond create-glyph-app and a hosted API service level in this window. Any managed service after the window is optional; the public API and Explorer remain free. No Glyph service holds user keys.
+Out of scope: app store production releases, mobile dApp request approval, a general Qubic CLI beyond create-glyph-app, and a hosted API SLA. Managed services are optional; the public API and Explorer stay free, and no Glyph service holds user keys.
 
-### Priority and deferral
+### Priority
 
-Priority is fixed. The contractual core is desktop wallet maintenance, mobile beta, and docs. Teams is planned and defers first; Mobile defers only after Teams. The desktop wallet, security work, maintenance, and docs are not deferred. The mobile security gate is not deferred. If a track is deferred, its unspent budget is not reallocated without CCF approval; it is returned or held for the deferred track with CCF approval. A deferred track is reported as deferred, not partially shipped. A late approval moves the calendar, not the priority order.
+Desktop wallet maintenance, mobile beta, and docs are the core. Teams follows the mobile beta. Security work runs across all tracks and is never deferred.
 
 ## Milestones
 
@@ -117,15 +141,15 @@ Priority is fixed. The contractual core is desktop wallet maintenance, mobile be
 | **December 2026** | Desktop wallet: continuous improvements from feedback. Mobile shell and secure storage. Teams create and deposit. Docs refresh for Wallet and Connect. Contract support for multisig vaults. | Desktop smoke suite green; no open P1. Mobile builds on both platforms. A Teams vault is created and funded in staging. |
 | **January 2027** | Mobile beta build. Teams owners, release, and approvals. Docs for Mobile and Teams. API retention beyond the current epoch. | Beta builds distributed. A Teams vault runs end to end. |
 | **February 2027** | Security review completed. Mobile beta published after the review passes. Teams beta. Docs for Contracts and API. Contracts 1.0 with multisig vault coverage. Starter deployment and create-glyph-app 0.1.0. | Mobile beta is public. Teams beta is public. Review report and remediation status are published. |
-| **March 2027** | Teams published. Desktop wallet continuous improvements. Docs final. Handover package and external reproduction. Final report. | The targets table is reported. Every gate is marked open, passed, or failed. Handover is reproduced by the external reviewer. |
+| **March 2027** | Teams published. Desktop wallet continuous improvements. Docs final. Handover package. Final report. | The targets table is reported. Every gate is marked open, passed, or failed. Handover package is published. |
 
-A milestone is met only when its exit check passes and the artifact is linked in the monthly report. The March list is a ceiling, not a floor. A missed exit check triggers the deferral ladder and is not carried as debt.
+Each milestone closes when its exit check passes and the artifact is linked in the monthly report.
 
 ## Targets
 
 | Metric | Target by 31 March 2027 | Source |
-| --- | --- | --- |
-| Desktop installer downloads | At least 1,500 all-time cumulative, from 891 | Release download counts |
+| --- | ---: | --- |
+| Desktop installer downloads | At least 1,500 all-time cumulative, from 1,036 | Release download counts |
 | Mobile beta installs | At least 150 | Apple and Google beta counts |
 | Desktop maintenance | No open P1 at release; feedback triaged within 7 days | Monthly report |
 | Active integrations, any request in last 30 days | 5 (2 live today) | Published integration list |
@@ -137,56 +161,45 @@ A milestone is met only when its exit check passes and the artifact is linked in
 | API response time | 95% under 500 ms | Monthly report |
 | API data lag | 2 ticks or fewer | Monthly report |
 | Docs coverage | By 31 March, every shipped product has a section; no stale version references remain | Docs checks |
-| Handover reproduction | 1 external wallet build and 1 service deploy | Published report |
 | Security | 0 open Critical or High issues in shipped features at release | Advisories page |
 
-Downloads are cumulative installer counts, not unique users. Downloads and installs are reach, not adoption. Adoption is measured by active integrations, distinct Relay identities, and completed requests. Relay counts cover requests approved through Connect; direct wallet sends are outside that number. No user telemetry is collected. The two Relay targets are provisional until the first monthly baseline, then frozen. A missed target is reported with the actual number and the reason. Targets are not changed after the fact.
+Downloads are installer counts, not unique users; they measure reach. Adoption is active integrations, distinct Relay identities, and completed requests. Relay counts cover Connect-approved requests; direct wallet sends are outside that number. No user telemetry is collected. Relay targets freeze after the first monthly baseline. The monthly report shows actuals.
 
-## Security and disclosure
-
-Self-custody puts seed storage, signing, links, and the updater in the threat model. The window commits to the following.
+## Security
 
 | Area | Commitment |
 | --- | --- |
 | **Threat model** | Review seed storage, signing, links, the updater, internal app channels, and each new contract call before its mainnet release. |
 | **Testing** | Unit and integration tests for signing, request matching, and approval display. Contract-call tests on the local Qubic testnet. Fuzz parsing and contract decoding. Dependency audit and published checksums. |
-| **External review** | An independent, $550 focused review of mobile secure storage, signing, transaction-request parsing, approval display, the desktop updater, and deep-link paths before the mobile beta and Teams beta. The reviewer is engaged by 31 January 2027, and the name is published when engaged. If no reviewer is engaged by that date, the $550 returns to the CCF and the mobile and Teams betas do not ship. The report and remediation status are published. |
-| **Reviewed scope** | External: mobile secure storage, signing, request parsing, approval display, desktop updater, deep-link paths. Internal: contract calls. The rest of the stack is not independently reviewed. |
-| **Findings** | The review records the commit hashes and release versions under review. Publish severity, fix status, and unresolved risks before the mobile beta. Each release note lists reviewed areas and unresolved risks. A focused review is not a certification of the whole stack. |
+| **External review** | An independent focused review of mobile secure storage, signing, transaction-request parsing, approval display, the desktop updater, and deep-link paths before the mobile and Teams betas. The reviewer is engaged by 31 January 2027; the report and remediation status are published. |
+| **Reviewed scope** | External: mobile secure storage, signing, request parsing, approval display, desktop updater, deep-link paths. Internal: contract calls. |
+| **Findings** | The review records commit hashes and release versions. Publish severity and fix status before the mobile beta. Release notes list reviewed areas. |
 | **Release gate** | No desktop release, mobile beta, or Teams beta ships with an open Critical or High finding in the reviewed paths. Critical fixes ship before the release that contains the affected feature. |
-| **Release cadence** | After this window, the desktop wallet moves to weekly automatic releases. Each release carries published checksums and a short change note. The cadence shortens the time a security fix stays unreleased and reduces the chance of a known issue staying in use. |
-| **Vulnerability handling** | Private contact, 72-hour triage, critical fix within 7 days, advisory within 7 days of a fix. If users are at risk, a mitigation note goes out within 72 hours, before the fix if needed. |
+| **Release cadence** | After this window, the desktop wallet moves to weekly automatic releases. Each release carries published checksums and a short change note. |
+| **Vulnerability handling** | Private contact, 72-hour triage, critical fix within 7 days, advisory within 7 days of a fix. A mitigation note goes out within 72 hours when needed. |
 | **Disclosure** | A security policy page, an advisories page, and no silent fixes. |
 
-## Why is this safe?
+## Security model
 
-The seed list is encrypted on disk with AES-256-GCM. The encryption key is derived from the user's password with PBKDF2-HMAC-SHA256 at 600,000 iterations, a 32-byte random salt, and a 12-byte random nonce per encryption. The envelope stores the version, iteration count, salt, nonce, and ciphertext. Decryption rejects iteration counts below 100,000 or above 2,000,000; the current default is 600,000. The 600,000 setting is in line with [OWASP's PBKDF2-HMAC-SHA256 guidance](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+The seed list is encrypted with AES-256-GCM. The key is derived from the user's password with PBKDF2-HMAC-SHA256 at 600,000 iterations, a 32-byte salt, and a 12-byte nonce per encryption. Decryption rejects iteration counts outside 100,000 to 2,000,000; the default follows [OWASP's PBKDF2-HMAC-SHA256 guidance](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
 
-Local app state, including contacts and notes, is encrypted with a separate AES-256-GCM key. That key is random, 256 bits, and kept in the OS credential store: macOS Keychain, Windows Credential Manager, or Linux Secret Service. On Linux, a copy is also kept in a file readable only by the user (0600), because Secret Service is not guaranteed. The seed encryption is independent of that key, so a metadata-key compromise does not expose the seed list.
+Local app state uses a separate 256-bit AES-256-GCM key in the OS credential store: macOS Keychain, Windows Credential Manager, or Linux Secret Service. Linux keeps a 0600 copy because Secret Service is not guaranteed. The seed key is independent, so a metadata-key compromise does not expose the seed list.
 
-How hard is it to break? A direct AES-256 key search is not practical. The realistic attack is guessing the password. Each guess costs 600,000 PBKDF2-HMAC-SHA256 iterations plus the AES-GCM work. At that cost, a high-end GPU tests thousands of candidate passwords per second, not billions. A five-word diceware passphrase has about 64 bits of entropy, which puts an offline search out of reach for a casual attacker. A short or reused password does not. The wallet cannot make a weak password strong.
+A direct AES-256 key search is impractical. Password guessing is made expensive: 600,000 PBKDF2 iterations per guess. A high-end GPU tests thousands of candidates per second at that cost. A five-word diceware passphrase has about 64 bits of entropy, which puts offline search out of reach.
 
-GCM authenticates the ciphertext. A modified envelope fails decryption instead of returning altered data. A fresh salt and nonce are generated for every encryption and password change.
-
-Unlocked seeds are held in native memory in zeroizing buffers and cleared on lock. Signing and seed copy run in the native process. The current release does not write the password to disk, and biometric unlock is disabled.
+GCM authenticates the ciphertext, so a modified envelope fails decryption. Fresh salt and nonce are generated for every encryption. Seeds sit in zeroizing native buffers and clear on lock; signing runs in the native process. The release does not write the password to disk.
 
 The implementation is public: [wallet envelope](https://github.com/glyphq/wallet/blob/main/src-tauri/src/wallet_crypto/crypto.rs), [local state encryption](https://github.com/glyphq/wallet/blob/main/src-tauri/src/store_crypto/encryption.rs), [key storage](https://github.com/glyphq/wallet/blob/main/src-tauri/src/store_crypto/key_storage.rs).
 
-## Path to sustainability
+## Optional services
 
-## Sustainability without a paywall
+Glyph will not take custody or issue a token; the public products stay free. Paid work is optional managed service: a managed API and Explorer, a managed Teams workspace, and integration support. Existing features stay free.
 
-Glyph is not proposing custody or a token, and it is not planning to paywall the public products. The Wallet, Connect, Contracts, API, Explorer, Docs, and Teams beta remain available without a paywall. Any paid work is optional managed service for teams that want it, not a gate on existing features.
+Hosting costs $125 a month. The first goal is to cover that floor; the next is one paid maintainer day per week. The March report tracks run-rate, active integrations, and paying demand.
 
-- Managed Glyph API and Explorer for teams that need uptime, history, and no infrastructure work. The public instances remain free.
-- A managed Teams workspace for organizations that need hosting and support. The Teams beta remains free; signing stays in the wallet.
-- Integration support and custom work for Qubic projects.
+## Maintainer and handover
 
-Hosting currently costs $125 a month. The first goal is for optional managed or support revenue to cover that floor. The next is one paid maintainer day per week. Full independence is a longer horizon and is not claimed in this window. The March report publishes the run-rate, active integrations, and which optional service has paying demand.
-
-## Continuity and handover
-
-Glyph is maintained by [Alez](https://github.com/alez04). Over the past year Alez has delivered work in the official Qubic repositories:
+Glyph is maintained by [Alez](https://github.com/alez04). Alez has delivered work in the official Qubic repositories:
 
 | Work | Delivered |
 | --- | --- |
@@ -194,67 +207,47 @@ Glyph is maintained by [Alez](https://github.com/alez04). Over the past year Ale
 | qubic-typescript | Created and maintained the TypeScript SDK, the vault package, releases, and docs. 538 commits. [source](https://github.com/qubic/qubic-typescript/commits?author=alez04) |
 | Explorer frontend | Contract input decoding, historical decoding, and contract decoder updates. 10 commits. [source](https://github.com/qubic/explorer-frontend/commits?author=alez04) |
 
-Alez is committed to building on Qubic for as long as the ecosystem allows. The handover test below is the continuity check. The mitigation is public source, a handover package, and a clear stop rule.
+Alez maintains Glyph, and the public source keeps the stack available. By 31 March, publish a handover package with the architecture, build and release steps, release recovery, deployment runbooks, and incident contacts. Wallet, Connect, and Contracts are MIT; release artifacts and docs are public.
 
-| Scenario | Action |
-| --- | --- |
-| 7 to 14 days unavailable | Publish a status note. Work pauses. No funds are spent. |
-| More than 30 days unavailable | Unspent funds return to the CCF contract (index 8) within 14 days. The handover package is published. Repositories remain public. |
-| Permanent stop | The Wallet, Connect, and Contracts are MIT and can be forked. Release artifacts and docs remain. No service lock-in. |
-
-By 31 March, publish a handover package with the architecture, build and release steps, release recovery, deployment runbooks, and incident contacts. An external reviewer then builds the desktop wallet from a clean checkout, deploys one service from the runbook, and signs one release checklist. The result is published. The reviewer and the package reduce the risk but do not remove it.
-
-## Budget and workload
+## Budget
 
 | Line | USD | Person-days | Coverage |
 | --- | ---: | ---: | --- |
-| Desktop wallet maintenance and continuous improvements | **$2,800** | 30 | Release maintenance, feedback-driven fixes, smoke suite, checksums, dependency work. |
-| Mobile wallet beta | **$900** | 16 | Mobile app shell, secure storage on both platforms, device builds, Apple and Google beta setup. |
-| Teams | **$1,250** | 20 | Vault management, approvals, activity, and beta support. |
-| Docs and developer stack | **$1,126** | 11 | Product docs, API reference, docs checks, Connect 4.2, Contracts 1.0 with multisig vault coverage, Starter, create-glyph-app, API and Explorer maintenance. |
-| Security review | **$550** | 3 | Reviewer stipend plus internal coordination and fixes. The 3 person-days are coordination, not the review fee. |
-| Hosting and store accounts | **$624** | | $500 hosting ($125 a month for four months) plus $124 for Apple and Google accounts. |
-| **Total** | **$7,250** | **80** | **22,660,000,000 QUBIC at $319.9223 per billion.** |
+| Desktop wallet maintenance and continuous improvements | **$1,500** | 30 | Release maintenance, feedback-driven fixes, smoke suite, checksums, dependency work. |
+| Mobile wallet beta | **$600** | 16 | Mobile app shell, secure storage on both platforms, device builds, Apple and Google beta setup. |
+| Teams | **$800** | 20 | Vault management, approvals, activity, and beta support. |
+| Docs and developer stack | **$600** | 11 | Product docs, API reference, docs checks, Connect 4.2, Contracts 1.0 with multisig vault coverage, Starter, create-glyph-app, API and Explorer maintenance. |
+| Security review | **$550** | 3 | Independent focused review and internal fixes. |
+| Hosting and store accounts | **$450** | | $300 hosting ($75 a month for four months) plus $150 for Apple, Google, and renewals. |
+| **Total** | **$4,500** | **80** | All lines. |
 
-The labor envelope is $6,076 for 77 delivery days, about $79 per day. The security line is a separate review. The paid scope is 20 person-days a month. Those are paid hours, not the full workload. Alez works additional unpaid hours to cover the rest. Those hours and any overrun are not billed to the CCF.
+The labor envelope is $3,500 for 77 delivery days, about $45.45 per day. The security line is separate. The paid scope is 20 person-days a month.
 
-| Measure | Previous request | This request | Change |
-| --- | ---: | ---: | ---: |
-| Total | $9,500 | $7,250 | -23.7% |
-| Months | 4 | 4 | |
-| All-in monthly | $2,375 | $1,813 | -23.7% |
-| Labor monthly, excluding security and hosting | $2,125 | $1,519 | -28.5% |
-| QUBIC | 21,440,000,000 | 22,660,000,000 | +5.7% |
+## Reference price
 
-The all-in monthly cost falls 23.7% because the total is $7,250 over the same four months, down from $9,500. Operations are $156 a month ($500 hosting for four months plus $124 accounts). The labor rate falls 28.5%. The QUBIC amount is 5.7% higher because the token price is lower. The dollar request is 23.7% smaller.
-
-This request covers December through March. December is not a second payment for the same work.
-
-## Price reference
-
-Seven daily closes, 20 to 26 November 2026, using CoinGecko's 00:00 UTC snapshots. The 26 November close is the 27 November 00:00 snapshot.
+Seven daily closes, 28 November to 4 December 2026, using CoinGecko's 00:00 UTC snapshots. The 4 December close is the 5 December 00:00 snapshot.
 
 | Date (UTC) | USD per billion QUBIC |
 | --- | ---: |
-| 20 November 2026 | 326.2097 |
-| 21 November 2026 | 321.0569 |
-| 22 November 2026 | 310.1086 |
-| 23 November 2026 | 321.6627 |
-| 24 November 2026 | 325.8705 |
-| 25 November 2026 | 319.1800 |
-| 26 November 2026 | 315.3675 |
-| **Seven-day average** | **319.9223** |
+| 28 November 2026 | 303.0734 |
+| 29 November 2026 | 296.0879 |
+| 30 November 2026 | 305.8893 |
+| 1 December 2026 | 306.4107 |
+| 2 December 2026 | 303.7355 |
+| 3 December 2026 | 273.7534 |
+| 4 December 2026 | 259.4170 |
+| **Seven-day average** | **292.6239** |
 
-The sum of the seven values divided by seven is $319.9223 per billion. 22,660,000,000 QUBIC times $319.9223 per billion is $7,249.44, stated as approximately $7,250. The QUBIC amount is fixed at submission. The CCF can reconfirm the reference value at the transfer date; the QUBIC amount does not change.
+The seven values average $292.6239. At that price, 15,378,000,000 QUBIC is $4,499.97, about $4,500. The QUBIC amount is fixed at submission; the reference can be reconfirmed at transfer.
 
-## QUBIC sale policy
+## Treasury policy
 
-Sell one quarter of the grant each month, 5,665,000,000 QUBIC, in ten clips of 566,500,000 QUBIC. The sale is QUBIC-denominated. The USD figures below are illustrations at the reference price, not caps on the QUBIC amount. There are two limits: the 0.5% trailing seven-day median daily volume participation cap, converted to QUBIC at execution, and a proceeds ceiling at 100% of the reference monthly value. Never sell more than 5% below the seven-day volume-weighted average price. This is a time-weighted average sale with a participation cap and a price floor. MDV7 and VWAP7 use CoinGecko's aggregate series, cross-checked against the four venues.
+Sell one quarter of the grant each month, 3,844,500,000 QUBIC, in ten clips of 384,450,000. The sale is QUBIC-denominated; USD figures are illustrations. Two limits apply: 0.5% of trailing seven-day median daily volume, converted at execution, and a 100% proceeds ceiling on the reference monthly value. Never sell more than 5% below the seven-day VWAP. MDV7 and VWAP7 use CoinGecko's aggregate series, cross-checked against four venues.
 
 ```
-Q = 22,660,000,000 / 4 = 5,665,000,000 QUBIC per month
-q = Q / 10 = 566,500,000 QUBIC per clip
-M = 7,250 / 4 = 1,812.50 USD per month
+Q = 15,378,000,000 / 4 = 3,844,500,000 QUBIC per month
+q = Q / 10 = 384,450,000 QUBIC per clip
+M = 4,500 / 4 = 1,125.00 USD per month
 V = 0.005 x MDV7
 cap_q = V / execution_price
 sell_q = min(q, cap_q)
@@ -263,7 +256,7 @@ floor = 0.95 x VWAP7
 
 ```mermaid
 flowchart TD
-    A["Monthly sale: 5,665,000,000 QUBIC"] --> B["10 clips of 566,500,000 QUBIC"]
+    A["Monthly sale: 3,844,500,000 QUBIC"] --> B["10 clips of 384,450,000 QUBIC"]
     B --> C{"Price at or above 0.95x VWAP7?"}
     C -- Yes --> D["Limit order, at most 0.5 percent of MDV7"]
     D --> E["Fill recorded across two venues"]
@@ -275,28 +268,17 @@ flowchart TD
     H --> I
 ```
 
-Execute a clip only when the best limit price is at or above the floor. If the market is below the floor, carry the clip to the next trading day, up to five days, then into the next month. If the floor blocks a full month, the unsold amount carries forward and the treasury note says so. If `cap_q` is below `q`, sell `cap_q` and carry the remaining QUBIC to the next day. Route each clip across at least two of LBank, Gate, MEXC, and XT by trailing volume share. No market orders.
+Execute a clip only when the best limit price is at or above the floor. If the market is below the floor, carry the clip up to five days, then into the next month. If `cap_q` is below `q`, sell `cap_q` and carry the rest. Route each clip across at least two of LBank, Gate, MEXC, and XT by trailing volume; no market orders.
 
-For 20 to 26 November, MDV7 was about **$863,674**. The seven daily volumes were $908,419, $955,635, $883,408, $761,591, $743,054, $748,049, and $863,674; the median is $863,674. The 0.5% volume cap is **$4,318**, about **13.5 billion QUBIC** at the reference price. The 566.5 million QUBIC clip is about **0.02% of MDV7** at that price. The full monthly sale is about **0.01% of monthly volume**. The cap is a guardrail for thin days. It does not bind at current liquidity.
+For 28 November to 4 December, MDV7 was about **$802,253**. The seven daily volumes were $730,219, $660,224, $802,253, $1,018,851, $778,006, $964,114, and $909,947; the median is $802,253. The 0.5% cap is **$4,011**, about **13.7 billion QUBIC** at the reference price. The 384.45 million QUBIC clip is about **0.01% of MDV7**; the full monthly sale is about **0.005% of monthly volume**. The cap does not bind at current liquidity.
 
-If the month's 5,665,000,000 QUBIC would fetch more than $1,812.50, sell only enough QUBIC to raise $1,812.50 and hold the rest. If it would fetch $1,812.50 or less, sell the full 5,665,000,000 QUBIC and accept the lower USD. The retained QUBIC remains grant funds, not personal funds. It is reported monthly and at the end of the window is returned to the CCF or carried forward only with CCF approval. A lower price is not a claim for a top-up.
+If the month's 3,844,500,000 QUBIC would fetch more than $1,125.00, sell only enough to raise $1,125.00 and hold the rest. If it would fetch $1,125.00 or less, sell the full 3,844,500,000 QUBIC. The retained QUBIC remains grant funds; it is reported monthly and at the end of the window is returned to the CCF or carried forward with CCF approval.
 
 Publish a monthly treasury note with the date, QUBIC sold, USD received, average price, venues, and transaction hashes. The first sale happens no earlier than seven days after the funds arrive.
 
-## Governance
+## Links
 
-- Funds go to `PJWENKHXJMPMPFNHFVJADDUWJHTADMHKMVKCIRHJXEBARJOFZXUHATGELXDJ`.
-- The transfer is a single amount. Monthly reports, the refund obligation, and the release gate are the accountability checkpoints. The recipient will accept a CCF-controlled return address or second signer if the CCF requires one before transfer. Otherwise the return obligation sits with the maintainer.
-- A monthly public update covers shipped work, slipped work, spending, targets, gates, and the treasury note, with links to releases and the actual adoption numbers.
-- Monthly treasury notes are public. The CCF or an independent community reviewer can check them against the public address balance and request the underlying records.
-- A final report on 31 March maps each target and deliverable to a release, package version, link, or change record.
-- Unspent funds return to the CCF contract (index 8) within 14 days of the final report or a stop decision. The transaction hash is published. Carry-forward happens only with CCF approval.
-- Source is public. Wallet, Connect, and Contracts are MIT licensed.
-- Security reports go through the security policy page.
-
-## References
-
-- [Glyph Wallet 1.0.1](https://github.com/glyphq/wallet/releases/tag/v1.0.1)
+- [Glyph Wallet 1.1.2](https://github.com/glyphq/wallet/releases/tag/v1.1.2)
 - [CoinGecko Qubic market data](https://www.coingecko.com/en/coins/qubic)
 - [Glyph Connect 4.1.0](https://github.com/glyphq/connect/releases/tag/v4.1.0)
 - [Glyph Contracts](https://github.com/glyphq/contracts)
